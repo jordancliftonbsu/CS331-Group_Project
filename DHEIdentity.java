@@ -19,7 +19,7 @@ public class DHEIdentity {
         "DE2BCBF6955817183995497CEA956AE515D2261898FA0510" +
         "15728E5A8AACAA68FFFFFFFFFFFFFFFF";
 
-    private static final BigInteger P = new BigInteger(RFC3526_2048_HEX, 16);
+    public static final BigInteger P = new BigInteger(RFC3526_2048_HEX, 16);
     //Value chosen based on RFC 3526 group 14
     public static final BigInteger G = BigInteger.TWO;
 
