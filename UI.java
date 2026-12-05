@@ -14,6 +14,7 @@ public class UI extends JFrame {
     final JButton aliceSend = new JButton("Send");
     final JButton bobSend = new JButton("Send");
     final JButton clearButton = new JButton("Clear");
+    final JButton handshakeButton = new JButton("Start TLS Handshake");
 
     public UI() {
         super("Super Secure Messenger");
@@ -71,6 +72,7 @@ public class UI extends JFrame {
         p.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Color.LIGHT_GRAY));
         p.add(new JLabel("Controls"));
         p.add(clearButton);
+        p.add(handshakeButton);
         return p;
     }
 

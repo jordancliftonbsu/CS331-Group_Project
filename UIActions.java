@@ -74,7 +74,7 @@ public class UIActions {
 
     /** Appends a timestamp to the provided String and then displays it in the provided JTextArea */
     private void appendWithTimestamp(JTextArea area, String text) {
-        String line = "[" + LocalDateTime.now().format(TIMESTAMP) + "] " + text + "\n";
+        String line = "[" + LocalDateTime.now().format(TIMESTAMP) + "] " + text + "\n\n";
         runOnEdt(() -> {
             area.append(line);
             area.setCaretPosition(area.getDocument().getLength()); // scroll to newest
