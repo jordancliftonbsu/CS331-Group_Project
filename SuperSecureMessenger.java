@@ -1,5 +1,6 @@
 import java.math.BigInteger;
 import javax.swing.SwingUtilities;
+import java.nio.charset.StandardCharsets;
 
 public class SuperSecureMessenger {
 
@@ -40,10 +41,20 @@ public class SuperSecureMessenger {
     private static void aliceSend(UI ui, UIActions actions) {
         ui.aliceSend.addActionListener(e -> {
             String message = actions.takeAliceMessage();
+            actions.displayInAlice(message);
             if (!message.isBlank()) {
-                actions.displayInAlice(message);
-                actions.displayInMal("Alice: " + message);
-                actions.displayInBob("Alice: " + message);
+                if (sessionKey == null) {
+                    actions.displayInMal("Alice -> Bob: " + message);
+                    actions.displayInBob("Alice: " + message);
+                } else {
+
+                    // AES encryption performed here
+                    byte[] wire = seal("Alice", "Bob", message);
+                    actions.displayInMal("Alice -> Bob: " + hex(wire));
+
+                    try { actions.displayInBob("Alice: " + open("Alice", "Bob", wire));
+                    } catch (SecurityException ex) { actions.displayInBob("ERROR: authentication failed"); }
+                }
             }
         });
     }
@@ -54,8 +65,17 @@ public class SuperSecureMessenger {
             String message = actions.takeBobMessage();
             if (!message.isBlank()) {
                 actions.displayInBob(message);
-                actions.displayInMal("Bob: " + message);
-                actions.displayInAlice("Bob: " + message);
+                if (sessionKey == null) {
+                    actions.displayInMal("Bob -> Alice: " + message);
+                    actions.displayInAlice("Bob: " + message);
+                } else {
+                    // Encrypt message for transport
+                    byte[] wire = seal("Bob", "Alice", message);
+                    actions.displayInMal("Bob -> Alice: " + hex(wire));
+                    try {
+                        actions.displayInAlice("Bob: " + open("Bob", "Alice", wire));
+                    } catch (SecurityException ex) { actions.displayInAlice("ERROR: authentication failed"); }
+                }
             }
         });
     }
@@ -153,5 +173,21 @@ public class SuperSecureMessenger {
             actions.displayInAlice("DERIVED SESSION KEY: " + shorten(new BigInteger(1, sessionKey)));
             actions.displayInBob("DERIVED SESSION KEY: " + shorten(new BigInteger(1, sessionKey)));
         }
+    }
+
+    private static byte[] seal(String from, String to, String msg) {
+        byte[] aad = (from + "->" + to).getBytes(StandardCharsets.UTF_8);
+        return AESGCM.encrypt(sessionKey, msg.getBytes(StandardCharsets.UTF_8), aad);
+    }
+
+    private static String open(String from, String to, byte[] wire) {
+        byte[] aad = (from + "->" + to).getBytes(StandardCharsets.UTF_8);
+        return new String(AESGCM.decrypt(sessionKey, wire, aad), StandardCharsets.UTF_8);
+    }
+
+    private static String hex(byte[] b) {
+        StringBuilder sb = new StringBuilder();
+        for (byte x : b) sb.append(String.format("%02x", x));
+        return sb.toString();
     }
 }
