@@ -20,7 +20,7 @@ public class SuperSecureMessenger {
             actions.displayInPublicInfo("Alice RSA Public Key (e,n): " + aliceRSA.e + ", " + shorten(aliceRSA.n) + "\n");
             actions.displayInPublicInfo("Bob RSA Public Key (e,n): " + bobRSA.e + ", " + shorten(bobRSA.n) + "\n");
 
-            ui.clearButton.addActionListener(e -> {
+            ui.clearButton.addActionListener(_ -> {
                 actions.clearAll();
                 sessionKey = null;
                 
@@ -29,7 +29,7 @@ public class SuperSecureMessenger {
                 actions.displayInPublicInfo("Alice RSA Public Key (e,n): " + aliceRSA.e + ", " + shorten(aliceRSA.n) + "\n");
                 actions.displayInPublicInfo("Bob RSA Public Key (e,n): " + bobRSA.e + ", " + shorten(bobRSA.n) + "\n");
             });
-            ui.handshakeButton.addActionListener(e -> tlsHandshake(actions, aliceRSA, bobRSA));
+            ui.handshakeButton.addActionListener(_ -> tlsHandshake(actions, aliceRSA, bobRSA));
             aliceSend(ui, actions);
             bobSend(ui,actions);
 
@@ -39,7 +39,7 @@ public class SuperSecureMessenger {
 
     /** Makes Alice's Send button deliver her typed message to Bob's receiver box. */
     private static void aliceSend(UI ui, UIActions actions) {
-        ui.aliceSend.addActionListener(e -> {
+        ui.aliceSend.addActionListener(_ -> {
             String message = actions.takeAliceMessage();
             actions.displayInAlice(message);
             if (!message.isBlank()) {
@@ -61,7 +61,7 @@ public class SuperSecureMessenger {
 
     /** Makes Alice's Send button deliver her typed message to Bob's receiver box. */
     private static void bobSend(UI ui, UIActions actions) {
-        ui.bobSend.addActionListener(e -> {
+        ui.bobSend.addActionListener(_ -> {
             String message = actions.takeBobMessage();
             if (!message.isBlank()) {
                 actions.displayInBob(message);
