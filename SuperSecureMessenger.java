@@ -109,9 +109,8 @@ public class SuperSecureMessenger {
         actions.displayInMal("TLS Handshake");
 
         // 1. Client Hello
-        //TODO: Add which symmetric cipher will be used for the cipher suite.
-        actions.displayInAlice("Client Hello (Cipher Suite: TLS_DHE_RSA_...)");
-        actions.displayInBob("Alice: Client Hello (Cipher Suite: TLS_DHE_RSA_...)");
+        actions.displayInAlice("Client Hello (Cipher Suite: TLS_DHE_RSA_WITH_AES_256_GCM_SHA256)");
+        actions.displayInBob("Alice: Client Hello (Cipher Suite: TLS_DHE_RSA_WITH_AES_256_GCM_SHA256)");
         actions.displayInMal("Alice -> Bob: Client Hello");
 
         // 2. Server Hello
